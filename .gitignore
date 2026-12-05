@@ -1,0 +1,14 @@
+# Secrets and personal data: never commit these
+.env
+*.env.local
+spike/.tokens/
+spike/output/
+
+# Build output and dependencies
+node_modules/
+main.js
+*.map
+
+# OS cruft
+.DS_Store
+Thumbs.db
