@@ -1,0 +1,24 @@
+{
+  "name": "obsidian-whoop-sync",
+  "version": "0.1.0",
+  "description": "Sync your own WHOOP recovery, sleep, strain and workouts into your Obsidian vault.",
+  "main": "main.js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --import tsx --test test/*.test.ts",
+    "install-plugin": "node scripts/install.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "tslib": "2.8.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
