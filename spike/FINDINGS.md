@@ -6,7 +6,8 @@ Results from running `whoop-spike.mjs` against a real account (30 days), and wha
 
 | Finding | Design consequence |
 |---|---|
-| The localhost redirect works. All 7 scopes, including `offline`, were granted. | The localhost fallback is proven. `obsidian://` is still to be tested inside Obsidian. |
+| The localhost redirect works. All 7 scopes, including `offline`, were granted. | The localhost fallback is proven. |
+| `obsidian://whoop-sync` works: the browser hands the code back to Obsidian (confirmed with plugin v0.1.0 in a test vault). | This is the default redirect. Localhost stays as an option in settings. |
 | Access tokens last about 1 hour (`expires_in` 3599). | Refresh before each sync if the token is within 60 s of expiry. Retry once after a 401. |
 | Every refresh issues a new refresh token, and the old access token stops working at once (401). | Save new tokens to secret storage **before** using them. Allow only one refresh at a time. |
 | Two separate sign-ins (`pc`, `mac`) both refreshed and read data side by side. | Each machine signs in on its own and fetches on startup. No "primary device" setting is needed. |
